@@ -1,4 +1,4 @@
-# Doce Mel da Ilha — Apiário (Web · Android · iOS) · versão 2.2.1
+# Doce Mel da Ilha — Apiário (Web · Android · iOS) · versão 2.2.2
 
 App de gestão de vários apiários e de criação de rainhas, em português, espanhol e inglês. Funciona como **PWA** (instalável) e está pronta para **apps nativas** com Capacitor. Por defeito os dados ficam só no aparelho; com a **conta na nuvem** (opcional, ver `NUVEM.md`) o mesmo utilizador vê os dados na web, no Android e no iOS. O **modo convidado** é sempre só local.
 
@@ -16,6 +16,8 @@ App de gestão de vários apiários e de criação de rainhas, em português, es
   - Se não disser o número da colmeia (ou disser um que não existe) aparece uma **lista para escolher**; num apiário com uma só colmeia entra direto. «Não vi a rainha» **com ovos** conta como rainha presente; «não vi a rainha» sem ovos conta como «Não» (confirme no resumo).
   - **Onde está (v2.2.1):** em cada apiário aberto há o botão **✍️ Ditado livre**; também dentro da janela da **Inspeção por voz** («Ditado livre (texto corrido)»).
   - **Na Revisão em massa e na revisão de uma colmeia** há uma caixa **Ditado livre (texto corrido)**: escreva ou dite e toque em **Interpretar e preencher**. Na revisão de uma colmeia a app preenche os campos (estado, rainha, quadros, notas) para confirmar e **Guardar revisão**. Na **Revisão em massa** diga «colmeia 1 … colmeia 2 …»: a app **marca essas colmeias** e mostra, por colmeia, o que percebeu; ao tocar em **Aplicar** cada colmeia recebe os seus valores. Sem números de colmeia, o texto preenche os campos comuns e aplica-se às colmeias selecionadas. Por voz: «interpretar» e, depois, «aplicar» (ou «guardar»).
+  - **Como ditar várias colmeias (v2.2.2):** comece **cada colmeia por «colmeia 3»** (ou «número 3») e faça uma **pequena pausa** entre colmeias; a app põe cada «colmeia N» numa linha nova. Percebe também erros comuns do reconhecimento de voz («como meia», «colmeja», «renha», «reino» por rainha) e números por extenso em português, espanhol e inglês, mesmo misturados («hive 3», «colmena dois»). Fale no idioma que escolheu: o reconhecimento de voz do telemóvel/Chrome usa **um só idioma** de cada vez e é ele (não a app) que mistura ou troca palavras.
+  - **Notas só se quiser (v2.2.2):** o que a app não consegue encaixar num campo (rainha, quadros, estado) vai para as **notas**. Isto é intencional, para não perder nada. Desligue **Guardar o resto do texto nas notas** (no ditado livre, na revisão em massa ou na revisão de uma colmeia) e nada é guardado nas notas; a escolha fica memorizada.
   - **Inspeção por voz:** passou a mostrar **🔊 A falar… aguarde** / **🎤 A ouvir… pode falar** e, se disser algo enquanto a app fala, mostra a frase como «ignorado». Sem microfone no navegador a app indica o Ditado livre (com o microfone do teclado do telemóvel).
   - O texto por gravar não se perde com um toque fora da janela nem com Esc; só o botão **Cancelar** o descarta.
 - **Colmeias:** pesquisa, filtros (em atraso, em tratamento, órfãs), ordenação, linha compacta com ações e **tipo de colmeia** (Lusitana, Reversível, Langstroth, Dadant, Outro).
@@ -28,7 +30,7 @@ App de gestão de vários apiários e de criação de rainhas, em português, es
 - **Lembretes** no telemóvel ou calendário `.ics`.
 - **Cópia de segurança em ficheiro** (.json) com aviso quando passam 14 dias sem cópia.
 - **Guia passo a passo** no primeiro arranque: ilumina cada botão e explica onde clicar (10 passos; aparece uma vez por conta e pode ser revisto em Definições > Manual e guia).
-- **Manual em PDF** (26 páginas, com capturas de ecrã numeradas) em português, espanhol e inglês: Definições > Manual e guia > Manual em PDF. Segue o idioma da app e vai embutido no ficheiro da app.
+- **Manual em PDF** (27 páginas, com capturas de ecrã numeradas) em português, espanhol e inglês: Definições > Manual e guia > Manual em PDF. Segue o idioma da app e vai embutido no ficheiro da app.
 - Relatório do apiário em PDF e boletim "modelo de apoio" para a comunicação 04/AP/DRAg.
 
 ## 0. Ativar a conta na nuvem (opcional)
