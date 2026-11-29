@@ -19,6 +19,7 @@ Com esta configuração, o utilizador cria uma conta com **e-mail e palavra-pass
 ### 2. Criar a tabela e as regras de segurança
 1. No projeto: **SQL Editor > New query**.
 2. Cole o conteúdo de `supabase.sql` e clique em **Run**. Cria a tabela `vaults`, ativa a segurança por linha (cada utilizador só vê o seu cofre) e a função "apagar a própria conta".
+3. **Já tinha a v2.2 ou anterior?** Corra o `supabase.sql` outra vez (é seguro: só acrescenta a coluna `lease`). A v2.3 usa-a para a **sessão única**: a conta só pode estar aberta num aparelho de cada vez. Sem a coluna a app continua a funcionar, mas sem esse bloqueio entre aparelhos (o bloqueio entre separadores do mesmo aparelho funciona sempre).
 
 ### 3. Configurar o início de sessão
 1. **Authentication > Sign In / Providers > Email:** ativo. Recomenda-se **Confirm email** ligado.
@@ -60,10 +61,11 @@ Esta app dá as ferramentas (política, aceitação, exportar dados, apagar cont
 Confirme os planos e limites atuais em supabase.com/pricing. Os projetos gratuitos podem ser **pausados por inatividade** e não incluem cópias de segurança diárias; para uma app distribuída a muitos utilizadores use um plano pago e ative as cópias. Em qualquer caso, aconselhe os utilizadores a guardarem uma **cópia em ficheiro** de tempos a tempos (Definições > Cópia de segurança).
 
 ## Limites a conhecer
+- **Sessão única (v2.3):** a app regista na linha do cofre um *lease* com um identificador da sessão, o nome do aparelho (ex.: «Chrome · Android») e a hora. Expira ao fim de 4 minutos sem renovação (renova de 45 em 45 s) e é libertado ao sair, ao fechar ou ao esconder a app. Um aparelho **sem rede** não consegue ver nem respeitar o bloqueio: se editar offline, ao ligar-se aparece a janela de junção de conflitos, que mantém tudo o que existe nos dois lados (um registo apagado pode reaparecer).
+- **Armazenamento no aparelho (v2.3):** os dados passam do `localStorage` (cerca de 5 MB) para o **IndexedDB** e a app pede armazenamento persistente (para o navegador não limpar os dados com falta de espaço). Avisa aos 70 % da quota do navegador. Continue a aconselhar a **cópia em ficheiro**: a app lembra aos 14 dias.
 - **Não foi testada com um projeto Supabase real nem em telemóveis reais.** Foi testada com um servidor simulado que reproduz a API do Supabase (registo, início de sessão, renovação de sessão, tabela com segurança por linha, controlo de versões), em Chrome com ecrãs de 320 e 390 px. Faça o teste do passo 5 antes de distribuir.
 - **Mudar o e-mail** da conta não é possível (crie outra conta e importe a cópia).
 - Se o utilizador alterou a palavra-passe e a rede falhou a meio, a app repete a atualização da chave na próxima sincronização. Enquanto não terminar, noutro aparelho pode ser preciso usar a chave de recuperação.
 - A junção de conflitos mantém tudo o que existe nos dois lados; um registo **apagado** num lado pode reaparecer.
 - Contas locais antigas (só no aparelho) continuam a entrar pelo campo "e-mail (ou utilizador antigo)". Para as levar para a nuvem: guarde uma cópia em ficheiro, crie a conta na nuvem e importe a cópia.
 - A conta na nuvem não faz **partilha entre pessoas**: cada conta tem os seus dados.
-- O manual em PDF e o guia mostram o ecrã de contas locais; o capítulo da conta na nuvem ainda não tem capturas de ecrã.

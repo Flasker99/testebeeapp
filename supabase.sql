@@ -1,4 +1,4 @@
--- Doce Mel da Ilha — configuração do Supabase (correr UMA vez em SQL Editor > New query > Run)
+-- Doce Mel da Ilha — configuração do Supabase (correr em SQL Editor > New query > Run; é seguro correr de novo ao atualizar a app)
 -- Cria o "cofre" cifrado de cada utilizador. O servidor só guarda texto cifrado no aparelho do utilizador.
 
 create table if not exists public.vaults (
@@ -8,8 +8,12 @@ create table if not exists public.vaults (
   rk         jsonb,                               -- chave de dados cifrada com a chave de recuperação
   data       jsonb       not null,                -- dados da app, cifrados no aparelho (AES-GCM)
   updated_at timestamptz not null default now(),
+  lease      jsonb,                               -- sessão ativa: {s: id da sessão, d: nome do aparelho, t: hora} (v2.3)
   constraint vaults_data_size check (octet_length(data::text) <= 10000000)
 );
+
+-- Se já tinha a tabela de uma versão anterior, esta linha acrescenta a coluna da «sessão única» (v2.3). É seguro correr de novo.
+alter table public.vaults add column if not exists lease jsonb;
 
 alter table public.vaults enable row level security;
 
