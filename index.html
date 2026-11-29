@@ -1976,7 +1976,7 @@ function ffAssist(m,ap){var is=m.querySelector("#is"),nt=m.querySelector("#in"),
 /* ---------- v2.3: dados em IndexedDB, armazenamento permanente e aviso de espaço ---------- */
 /* Os blocos de dados (convidado e contas) passam de localStorage (cerca de 5 MB) para IndexedDB.
    Leitura síncrona a partir de uma cópia em memória carregada no arranque; escrita assíncrona confirmada. */
-var XVER="2.3.3",BS={m:{},db:null,mode:"ls",q:Promise.resolve()},XST=null,XSTT=0;
+var XVER="2.3.4",BS={m:{},db:null,mode:"ls",q:Promise.resolve()},XST=null,XSTT=0;
 function bIsBlob(k){return k===KEY||String(k).indexOf("apiario.u.")===0}
 function bOpen(){return new Promise(function(res,rej){var r;try{r=indexedDB.open("apiario-db",1)}catch(e){rej(e);return}
  r.onupgradeneeded=function(){try{if(!r.result.objectStoreNames.contains("kv"))r.result.createObjectStore("kv")}catch(e){}};
@@ -2493,9 +2493,10 @@ function xApiStats(aid){var a=A(aid);if(!a)return;var D=x12Data(a),o="",nf=funct
   else{o+=D.att.slice(0,10).map(function(r){return'<div class="it"><div class="row"><b>'+esc(r.h.nome)+'</b><span class="sp"></span><button type="button" class="g" data-act="ahst" data-a="'+esc0(a.id)+'" data-h="'+esc0(r.h.id)+'">Estatísticas</button></div><div class="mute">'+r.why.map(x12Why).join(" · ")+'</div></div>'}).join("");
    if(D.att.length>10)o+='<div class="mute">+ '+n$(D.att.length-10)+' colmeias</div>'}
   // tabela por colmeia
-  o+='<details style="margin-top:12px"><summary>Ver tabela por colmeia</summary><div class="hl" style="margin-top:6px">'+D.rows.map(function(r){var h=r.h;
-   return'<div class="mute"><b>'+esc(h.nome)+'</b> '+(STATUS.indexOf(h.st)>-1?h.st:'—')+' · Última inspeção: <span translate="no">'+esc0(fmt(h.last))+'</span>'+(h.qy?' · Rainha: <span translate="no">'+esc0(h.qy)+'</span>':'')
-    +(r.lc!=null?' · Criação: <span translate="no">'+nf(r.lc)+'</span>':'')+(r.lr!=null?' · Reservas: <span translate="no">'+nf(r.lr)+'</span>':'')+(r.kg?' · <span translate="no">'+nf(r.kg,1)+' kg</span>':'')+'</div>'}).join("")+'</div></details>'}
+  o+='<details style="margin-top:12px"><summary>Ver tabela por colmeia</summary><div style="margin-top:6px">'+D.rows.map(function(r){var h=r.h,c=cor(h.qy);
+   return'<div class="it"><div class="row"><span class="dot" style="background:'+c[1]+'" title="'+esc0((h.qy||"—")+" · "+c[0])+'"></span><b>'+esc(h.nome)+'</b> <span class="pill '+esc0(h.st)+'">'+esc0(h.st)+'</span></div>'
+    +'<div class="mute">Rainha: '+(h.qy?esc0(h.qy)+' ('+c[0]+')':'sem dados')+' · Última inspeção: <span translate="no">'+esc0(fmt(h.last))+'</span></div>'
+    +meter(h)+(r.kg?'<div class="mute">'+xPrN("mel")+': <b translate="no">'+nf(r.kg,1)+' kg</b></div>':'')+'</div>'}).join("")+'</div></details>'}
  var m=modal('<h3>Estatísticas do apiário · '+esc(a.nome)+'</h3><div class="mute" style="margin-bottom:8px">'+(a.loc?esc(a.loc):'')+'</div><div class="xstats">'+o+'</div><div class="row" style="margin-top:12px"><button type="button" class="g" id="sx">Fechar</button></div>');
  m.querySelector("#sx").onclick=m.close;if(LANG!=="pt")tx(m)}
 function x12Act(a,d,el){

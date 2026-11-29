@@ -1,8 +1,9 @@
-# Doce Mel da Ilha — Apiário (Web · Android · iOS) · versão 2.3.3
+# Doce Mel da Ilha — Apiário (Web · Android · iOS) · versão 2.3.4
 
 App de gestão de vários apiários e de criação de rainhas, em português, espanhol e inglês. Funciona como **PWA** (instalável) e está pronta para **apps nativas** com Capacitor. Por defeito os dados ficam só no aparelho; com a **conta na nuvem** (opcional, ver `NUVEM.md`) o mesmo utilizador vê os dados na web, no Android e no iOS. O **modo convidado** é sempre só local.
 
 ## O que inclui
+- **Novidades da v2.3.4:** na **Estatísticas do apiário > Ver tabela por colmeia**, cada colmeia aparece agora **como quando se abre a colmeia**: bolinha da cor da rainha, estado, «Rainha: ano (cor) · Última inspeção», a **faixa de quadros com o C (criação) e o R (reservas)** da última revisão, a legenda e o mel colhido. Sem quadros registados não há faixa (igual à colmeia). A faixa usa a última revisão guardada com quadros, tal como na colmeia.
 - **Novidades da v2.3.3:** **letras nas cores dos quadros.** Na faixa de quadros de cada colmeia, cada célula castanha tem um **C** (criação) e cada célula amarela um **R** (reservas); a legenda por baixo também leva a letra (**C** Criação · **R** Reservas). O mesmo nas legendas e nos gráficos das estatísticas da colmeia e do apiário (a letra aparece no fim de cada linha). Em inglês as letras são **B** (brood) e **S** (stores). Assim os dois tipos distinguem-se sem depender da cor. Contraste das letras ≥ 4,5:1 nos dois temas.
 - **Novidades da v2.3.2:** **estatísticas por apiário.** Em cada apiário aberto há o botão **Estatísticas** (junto de «Etiquetas QR»). Mostra, calculado no aparelho a partir dos dados do apiário:
   - **Resumo:** colmeias, **por inspecionar** (usa os dias da época em Definições), revisões nos últimos 12 meses, colmeias com rainha registada e idade média, **rainha vista** (%), média de quadros de criação e de reservas (última revisão de cada colmeia), **mel colhido este ano**, última leitura de varroa e tratamentos em curso.
@@ -135,3 +136,4 @@ Plugins usados: `@capacitor/local-notifications` (lembretes), `@capacitor/filesy
 18. **v2.3 — IPMA:** num apiário, **Avisos do IPMA** (aceitar o aviso), escolher a zona e comparar com ipma.pt.
 19. **v2.3.2 — estatísticas do apiário:** num apiário com revisões, varroa, colheitas e tratamentos, abrir **Estatísticas** e conferir 3 ou 4 números com o que registou (por exemplo, o mel deste ano e as revisões do último mês); tocar em **Estatísticas** numa colmeia da lista de atenção; abrir com o ecrã a 320 px e no tema escuro.
 20. **v2.3.3 — letras C e R:** abrir uma colmeia com quadros registados e confirmar o C (castanho) e o R (amarelo) na faixa; ver as letras nas legendas dos gráficos; testar com letra grande do sistema e em 320 px.
+21. **v2.3.4 — tabela por colmeia:** em Estatísticas do apiário abrir **Ver tabela por colmeia** e comparar uma colmeia com o que se vê ao abri-la na lista (faixa C/R, legenda, rainha e última inspeção).
