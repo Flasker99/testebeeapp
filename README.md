@@ -1,12 +1,20 @@
-# Doce Mel da Ilha — Apiário (Web · Android · iOS) · versão 2.0
+# Doce Mel da Ilha — Apiário (Web · Android · iOS) · versão 2.2
 
 App de gestão de vários apiários e de criação de rainhas, em português, espanhol e inglês. Funciona como **PWA** (instalável) e está pronta para **apps nativas** com Capacitor. Por defeito os dados ficam só no aparelho; com a **conta na nuvem** (opcional, ver `NUVEM.md`) o mesmo utilizador vê os dados na web, no Android e no iOS. O **modo convidado** é sempre só local.
 
-**Publicar no GitHub:** veja `GITHUB.md` (conta, repositório, GitHub Pages com deploy automático). **Ativar contas na nuvem:** veja `NUVEM.md`.
-
 ## O que inclui
 - **Conta na nuvem (v2.0):** início de sessão com e-mail, dados **cifrados no aparelho** antes de seguirem para o Supabase, sincronização entre web/Android/iOS (também com alterações offline), junção de conflitos, chave de recuperação, recuperação da palavra-passe por e-mail, alterar palavra-passe, apagar conta e dados, Política de Privacidade e consentimento (RGPD). Precisa de `config.js` preenchido e do `supabase.sql`; sem isso a app funciona como antes (só local).
-- Apiários, colmeias (em massa), revisões, histórico, inspeção por voz, épocas e temas.
+- Apiários, colmeias (em massa), revisões, histórico, épocas e temas.
+- **Inspeção por voz com comandos (v2.1):** a app pergunta colmeia, rainha, quadros de criação e de reservas, estado e notas. Comandos (também em ES e EN):
+  - «**próximo**», «**saltar**» ou «**campo seguinte**»: salta a pergunta atual (fica em branco);
+  - «**guardar revisão**» ou «**guardar colmeia**»: guarda já a colmeia com o que foi respondido (botão equivalente **Guardar colmeia**);
+  - depois de guardar a app pergunta «**Próxima colmeia?**»: diga o número, «**seguinte**» (a próxima da lista ainda por inspecionar; também «próxima colmeia» ou «sim») ou «**terminar**» (também «não»);
+  - «**terminar**»: fecha.
+  Um comando só vale quando é a **única** coisa dita; numa nota, palavras como «próximo» ou «guardar» são texto normal. Enquanto a app lê a pergunta em voz alta o microfone é ignorado, para não se ouvir a si própria.
+- **Ditado livre (v2.2):** na janela da inspeção por voz toque em **Ditado livre (texto corrido)**. Fale (ou escreva) tudo no fim, em texto corrido, por exemplo: «colmeia 3, rainha presente, 8 quadros de criação, 4 de reservas, forte, vi poucas varroas». Pode falar de **várias colmeias seguidas** («colmeia 1 … colmeia 2 …»). Diga «**interpretar**» (ou toque em **Interpretar**) e a app mostra o **resumo** por colmeia (rainha, quadros de criação, quadros de reservas, estado, notas) e pergunta «**Posso gravar?**»: diga «**sim**» ou toque em **Gravar**; «**não**» ou **Corrigir** volta ao texto para o emendar; «**cancelar**» descarta. Nada é gravado antes de confirmar. Em PT, ES e EN.
+  - A interpretação é feita **no próprio aparelho**, com regras (sem IA externa e sem enviar o texto para a Internet). Percebe números por extenso («oito», «vinte e cinco»), «sem rainha», «não vi a rainha», «órfã», «forte/média/fraca/núcleo», «N quadros de criação», «criação N», «N de reservas». O que não percebe fica nas **notas**.
+  - Se não disser o número da colmeia (ou disser um que não existe) aparece uma **lista para escolher**; num apiário com uma só colmeia entra direto. «Não vi a rainha» **com ovos** conta como rainha presente; «não vi a rainha» sem ovos conta como «Não» (confirme no resumo).
+  - O texto por gravar não se perde com um toque fora da janela nem com Esc; só o botão **Cancelar** o descarta.
 - **Colmeias:** pesquisa, filtros (em atraso, em tratamento, órfãs), ordenação, linha compacta com ações e **tipo de colmeia** (Lusitana, Reversível, Langstroth, Dadant, Outro).
 - **Criação de rainhas:** calendário de lotes com **etapas configuráveis** (nome, dia, repetição, adicionar e eliminar etapas, modelo padrão para novos lotes) e **alimentação especial** como etapa. Linhagem das rainhas.
 - **Alimentação:** xarope 1:1 e 2:1, bife proteico, candy, pólen, com quantidade e unidade.
@@ -67,10 +75,11 @@ Plugins usados: `@capacitor/local-notifications` (lembretes), `@capacitor/filesy
 ## Limites a conhecer
 - O **ficheiro da app** ficou com cerca de 8 MB por causa dos três manuais em PDF embutidos; a primeira abertura em rede móvel demora mais. Depois fica em cache (sem Internet continua a abrir).
 - O **guia do primeiro arranque** abre sozinho uma vez por conta (e uma vez no modo convidado). A marca fica guardada no navegador/aparelho: se limpar os dados, volta a aparecer.
-- O **manual** foi feito com capturas de ecrã da versão 1.5 (contas locais); o capítulo da conta na nuvem está em `NUVEM.md` e ainda não tem capturas no PDF. Se mudar a app, as imagens do manual deixam de coincidir.
+- O **manual** (v2.2) tem texto atualizado para a conta na nuvem, os comandos de voz e o ditado livre. As capturas são da versão 1.5, exceto o ecrã de entrada (nuvem) e o ecrã da inspeção por voz (v2.1); as restantes mostram o modo convidado. O capítulo técnico da conta na nuvem está em `NUVEM.md`. Se mudar a app, as imagens do manual deixam de coincidir.
 - A **conta na nuvem não foi testada com um Supabase real**, só com um servidor simulado da mesma API. Faça o teste do passo 5 de `NUVEM.md`. A Política de Privacidade é um **modelo** e deve ser revista por um jurista antes de distribuir.
 - **Não foi testada em telemóveis reais** (Android/iPhone) nem aberta no Microsoft Excel. Foi testada em Chrome (computador e emulação de ecrãs de 320, 390 e 768 px). Use a lista abaixo.
 - Se o sistema limpar os dados do navegador, as contas **locais** e o modo convidado perdem os dados (as contas na nuvem recuperam-se a partir do servidor). **Faça cópias de segurança.** O iOS pode apagar dados de PWAs pouco usadas.
+- **Ditado livre:** o interpretador usa regras, não compreensão geral da língua: frases muito invulgares ou muito longas podem ficar só nas notas; **confira sempre o resumo** antes de gravar. Não foi testado com um microfone real (só com voz simulada).
 - **Voz:** funciona no Chrome/Android e no Safari do iPhone, **não** na PWA instalada no iPhone nem na app nativa (para a app nativa, junte `@capacitor-community/speech-recognition`).
 - **Lembretes no iOS:** o sistema guarda no máximo 64 avisos agendados. A app agenda os 60 mais próximos e reagenda sempre que é aberta.
 - **Meteorologia e mapa** precisam de Internet. Dentro de páginas incorporadas ou publicadas com restrições, o acesso externo e a localização podem estar bloqueados; a app mostra uma mensagem e continua a funcionar.
