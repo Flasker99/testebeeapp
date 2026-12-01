@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Administração · Doce Mel da Ilha</title>
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<style>
+:root{--bg:#f0f0f1;--surf:#fff;--ink:#1d2327;--mute:#50575e;--line:#dcdcde;--side:#1d2327;--side2:#2c3338;--sideInk:#f0f0f1;--sideMute:#a7aaad;--hex:#f2a900;--hexd:#8a4b00;--ok:#00733a;--warn:#996800;--bad:#b32d2e;--link:#2271b1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surf:#1e1e1e;--ink:#f0f0f1;--mute:#b4b9be;--line:#3c434a;--side:#0f1113;--side2:#1d2327;--link:#72aee6;--ok:#68de7c;--warn:#f0c33c;--bad:#f86368;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,sans-serif}
+a{color:var(--link)}button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--link);background:var(--surf);color:var(--link);cursor:pointer;font-weight:600;text-decoration:none}
+.btn.p{background:var(--link);color:#fff}.btn.d{border-color:var(--bad);color:var(--bad)}.btn.d.p{background:var(--bad);color:#fff}.btn:disabled{opacity:.5;cursor:default}.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nav a:focus-visible{outline:3px solid var(--hex);outline-offset:1px}
+input,select,textarea{min-height:40px;border:1px solid #8c8f94;border-radius:6px;padding:6px 10px;background:var(--surf);width:100%}
+label{display:grid;gap:4px;font-weight:600}
+.err{color:var(--bad);min-height:1.2em}.mute{color:var(--mute)}.sr{position:absolute;left:-9999px}
+/* barra de topo */
+.top{position:sticky;top:0;z-index:5;height:46px;background:var(--side);color:var(--sideInk);display:flex;align-items:center;gap:12px;padding:0 12px}
+.top b{color:var(--hex)}.top .sp{flex:1}.top button{background:none;border:0;color:var(--sideInk);cursor:pointer;min-height:40px;padding:0 8px}.top .who{color:var(--sideMute);font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
+/* layout wp-admin */
+.wrap{display:flex;min-height:calc(100vh - 46px)}
+.nav{width:190px;flex:none;background:var(--side);padding:8px 0}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 14px;color:var(--sideInk);text-decoration:none;border-left:4px solid transparent;min-height:44px}
+.nav a:hover{background:var(--side2);color:var(--hex)}.nav a[aria-current=page]{background:var(--side2);border-left-color:var(--hex);color:#fff;font-weight:700}
+.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{flex:1;min-width:0;padding:18px 20px 40px}
+h1{font-size:1.5rem;margin:0 0 12px;font-weight:600}h2{font-size:1.1rem;margin:22px 0 10px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:14px;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.kpi b{display:block;font-size:1.8rem;line-height:1.2}.kpi span{color:var(--mute);font-size:.9rem}.kpi.bad b{color:var(--bad)}.kpi.warn b{color:var(--warn)}.kpi.ok b{color:var(--ok)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:900px){.two{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{flex:1}
+table{width:100%;border-collapse:collapse;background:var(--surf)}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:.88rem;color:var(--mute);white-space:nowrap}
+tr:hover td{background:rgba(127,127,127,.06)}.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid currentColor;margin:1px 2px 1px 0;white-space:nowrap}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.bad{color:var(--bad)}.tag.adm{color:var(--hexd)}
+.chart{position:relative}.cmax{font-size:.75rem}.bars{display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid var(--line);padding-bottom:0;margin-bottom:22px}.bc{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}.bv{background:var(--hex);border-radius:3px 3px 0 0;max-width:56px;width:100%;margin:0 auto}.bl{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:.72rem;color:var(--mute);white-space:nowrap;padding-top:3px}
+.kv{display:grid;grid-template-columns:minmax(140px,auto) 1fr;gap:6px 14px}.kv dt{color:var(--mute)}.kv dd{margin:0;word-break:break-word}
+.note{border-left:4px solid var(--link);background:var(--surf);padding:10px 12px;border-radius:0 6px 6px 0}.note.w{border-left-color:var(--warn)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.md{background:var(--surf);border-radius:10px;max-width:520px;width:100%;padding:18px;display:grid;gap:12px;max-height:90vh;overflow:auto}
+.login{max-width:400px;margin:8vh auto;padding:0 16px}.login .card{display:grid;gap:12px;padding:22px}
+.logo{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:14px}.logo img{width:56px;height:56px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--side);color:#fff;padding:10px 16px;border-radius:8px;z-index:30;max-width:90vw}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px}
+@media (max-width:782px){.wrap{display:block}.nav{width:auto;display:flex;overflow-x:auto;padding:0;position:sticky;top:46px;z-index:4}.nav a{border-left:0;border-bottom:4px solid transparent;white-space:nowrap;padding:8px 12px}.nav a[aria-current=page]{border-bottom-color:var(--hex)}main{padding:14px 12px 40px}
+ .hide-s{display:none}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<script src="../config.js"></script>
+<script>
+"use strict";
+/* ---------- utilitários ---------- */
+var C=(function(){try{var c=window.APIARIO_CLOUD;if(!c||typeof c.url!=="string"||typeof c.key!=="string"||c.key.length<20)return null;var u=c.url.trim().replace(/\/+$/,"");
+ if(!/^(https:\/\/[A-Za-z0-9.-]+|http:\/\/(localhost|127\.0\.0\.1))(:\d+)?$/.test(u))return null;return{url:u,key:c.key.trim(),site:/^https:\/\//.test(c.site||"")?String(c.site):""}}catch(e){return null}})();
+var enc=new TextEncoder(),ITER=600000,SK="apiario.admin.sess",ST={sess:null,page:"painel",users:{q:"",sort:"created",off:0},cache:{}};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function $(s){return document.querySelector(s)}
+function b64u(u){var s="";for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function dt(s){if(!s)return"—";var d=new Date(s);if(isNaN(d))return"—";if(d.getFullYear()>5000)return"sem fim";return d.toLocaleDateString("pt-PT")+" "+d.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"})}
+function dd(s){if(!s)return"—";var d=new Date(s);return isNaN(d)?"—":d.toLocaleDateString("pt-PT")}
+function ago(s){if(!s)return"nunca";var m=(Date.now()-new Date(s).getTime())/60000;if(m<2)return"agora";if(m<60)return Math.round(m)+" min";if(m<1440)return Math.round(m/60)+" h";return Math.round(m/1440)+" dias"}
+function hm(sec){sec=+sec||0;var h=Math.floor(sec/3600),m=Math.round((sec%3600)/60);return h?h+" h "+m+" min":m+" min"}
+function nf(n,d){return(+n||0).toLocaleString("pt-PT",{maximumFractionDigits:d||0})}
+function kb(b){b=+b||0;return b>1048576?nf(b/1048576,1)+" MB":nf(b/1024,1)+" KB"}
+function toast(t){var e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},3500)}
+var ICO={painel:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .7 3.2 2.5 3.5 5.4"/>',
+ avisos:'<path d="M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/>',adm:'<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+ log:'<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 11h8M8 15h8M8 19h5"/>',ajuda:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>'};
+function ico(n){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[n]+'</svg>'}
+/* ---------- autenticação (a mesma derivação da app: a palavra-passe nunca sai do aparelho) ---------- */
+async function derive(pw,em){var k=await crypto.subtle.importKey("raw",enc.encode(String(pw).normalize("NFKC")),"PBKDF2",false,["deriveBits"]);
+ var m=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode("apiario.cloud.v1:"+em),iterations:ITER},k,256));
+ var h=await crypto.subtle.importKey("raw",m,"HKDF",false,["deriveBits"]);return b64u(new Uint8Array(await crypto.subtle.deriveBits({name:"HKDF",hash:"SHA-256",salt:new Uint8Array(0),info:enc.encode("auth")},h,256)))}
+async function req(path,o){o=o||{};var h={apikey:C.key,"Content-Type":"application/json",Authorization:"Bearer "+(o.tk||C.key)};if(o.prefer)h.Prefer=o.prefer;
+ var r;try{r=await fetch(C.url+path,{method:o.method||"GET",headers:h,body:o.body==null?undefined:JSON.stringify(o.body),cache:"no-store"})}catch(e){var n=new Error("Sem ligação ao servidor.");n.net=true;throw n}
+ var t=await r.text(),j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){var er=new Error((j&&(j.msg||j.message||j.error_description||j.error))||("HTTP "+r.status));er.status=r.status;er.code=String(j&&(j.error_code||j.code)||"");throw er}return j}
+function saveSess(){try{if(ST.sess)sessionStorage.setItem(SK,JSON.stringify(ST.sess));else sessionStorage.removeItem(SK)}catch(e){}}
+async function token(force){var s=ST.sess;if(!s)throw new Error("auth");if(!force&&s.exp-Date.now()>60000)return s.at;
+ try{var r=await req("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:s.rt}});s.at=r.access_token;s.rt=r.refresh_token||s.rt;s.exp=Date.now()+(+r.expires_in||3600)*1000;saveSess();return s.at}
+ catch(e){if(!e.net){ST.sess=null;saveSess();render()}throw e}}
+async function rpc(fn,args){for(var i=0;i<2;i++){var tk=await token(i===1);try{return await req("/rest/v1/rpc/"+fn,{method:"POST",body:args||{},tk:tk})}catch(e){if(e.status===401&&i===0)continue;throw errMsg(e)}}}
+function errMsg(e){var m=String(e&&e.message||"");var t=e&&e.net?"Sem ligação ao servidor.":e.code==="42501"||/forbidden/.test(m)?"Sem permissão: esta conta não é administradora.":e.code==="PGRST202"||e.status===404?"Falta instalar a parte de administração no Supabase (corra o supabase.sql da v3.0).":
+ /yourself/.test(m)?"Não pode fazer isto à sua própria conta.":/email mismatch/.test(m)?"O e-mail escrito não corresponde ao da conta.":/not found/.test(m)?"Conta não encontrada.":m||"Erro desconhecido.";var n=new Error(t);n.code=e&&e.code;return n}
+async function login(f){var em=f.elements.e.value.trim().toLowerCase(),pw=f.elements.p.value,ms=$("#lm"),b=f.querySelector("button");ms.textContent="";
+ if(!em||!pw){ms.textContent="Indique o e-mail e a palavra-passe.";return}if(!window.crypto||!crypto.subtle){ms.textContent="Este navegador não suporta a ligação segura (use HTTPS).";return}
+ b.disabled=true;b.textContent="A verificar…";
+ try{var code=await derive(pw,em),r=await req("/auth/v1/token?grant_type=password",{method:"POST",body:{email:em,password:code}});
+  ST.sess={at:r.access_token,rt:r.refresh_token,exp:Date.now()+(+r.expires_in||3600)*1000,email:em,uid:r.user&&r.user.id||""};
+  var ok=await req("/rest/v1/rpc/is_admin",{method:"POST",body:{},tk:ST.sess.at}).catch(function(e){throw errMsg(e)});
+  if(ok!==true){try{await req("/auth/v1/logout?scope=local",{method:"POST",tk:ST.sess.at})}catch(e){}ST.sess=null;ms.textContent="Esta conta não é administradora. Veja em NUVEM.md como dar acesso.";b.disabled=false;b.textContent="Entrar";return}
+  saveSess();go(location.hash.slice(1)||"painel")}
+ catch(e){b.disabled=false;b.textContent="Entrar";ms.textContent=e.code==="invalid_credentials"||/Invalid login/.test(e.message)?"E-mail ou palavra-passe incorretos.":e.code==="email_not_confirmed"?"Confirme primeiro o e-mail da conta.":e.code==="user_banned"?"Esta conta está suspensa.":e.message}}
+async function logout(){var s=ST.sess;ST.sess=null;saveSess();ST.cache={};try{if(s)await req("/auth/v1/logout?scope=local",{method:"POST",tk:s.at})}catch(e){}render()}
+/* ---------- janelas ---------- */
+function dialog(html,onok,okTxt,danger){var o=document.createElement("div");o.className="ov";o.innerHTML='<div class="md" role="dialog" aria-modal="true">'+html+'<div class="err" id="dm" aria-live="polite"></div><div class="row"><span class="sp"></span><button class="btn" id="dn">Cancelar</button><button class="btn p'+(danger?' d':'')+'" id="dy">'+esc(okTxt||"Confirmar")+'</button></div></div>';
+ document.body.appendChild(o);var last=document.activeElement,close=function(){o.remove();if(last&&last.focus)last.focus()};o.querySelector("#dn").onclick=close;o.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+ var f=o.querySelector("input,select,textarea")||o.querySelector("#dy");setTimeout(function(){f.focus()},0);
+ o.querySelector("#dy").onclick=async function(){var b=this;b.disabled=true;try{var r=await onok(o);if(r!==false)close()}catch(e){o.querySelector("#dm").textContent=e.message}b.disabled=false}}
+/* ---------- gráficos simples (SVG) ---------- */
+function bars(data,lab,val,h,fmt){h=h||140;if(!data.length)return'<div class="mute">Sem dados ainda.</div>';var mx=Math.max.apply(null,data.map(val).concat([1])),step=data.length>14?Math.ceil(data.length/8):1,F=function(v){return fmt?fmt(v):nf(v)};
+ return'<div class="chart" role="img" aria-label="'+esc(data.map(function(d){return lab(d)+": "+F(val(d))}).join(", "))+'"><div class="cmax mute">'+esc(F(mx))+'</div><div class="bars" style="height:'+h+'px">'+data.map(function(d,i){var v=val(d);
+  return'<div class="bc" title="'+esc(lab(d)+": "+F(v))+'"><div class="bv" style="height:'+(v?Math.max(2,Math.round(v*100/mx)):0)+'%"></div><span class="bl">'+(i%step===0?esc(lab(d)):'&nbsp;')+'</span></div>'}).join("")+'</div></div>'}
+function lastDays(list,n){var m={};list.forEach(function(x){m[x.d]=x});var out=[],d=new Date();for(var i=n-1;i>=0;i--){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i),k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");out.push(m[k]||{d:k,n:0,s:0})}return out}
+/* ---------- páginas ---------- */
+var PAGES=[["painel","Painel","painel"],["utilizadores","Utilizadores","users"],["avisos","Avisos","avisos"],["administradores","Administradores","adm"],["registo","Registo de atividade","log"],["ajuda","Ajuda","ajuda"]];
+function go(p){if(location.hash!=="#"+p)location.hash=p;else render()}
+window.addEventListener("hashchange",function(){render()});
+function shell(inner){var cur=(location.hash.slice(1)||"painel").split("/")[0];if(cur==="utilizador")cur="utilizadores";
+ return'<header class="top"><b>Doce Mel da Ilha</b><span class="hide-s">· Administração</span><span class="sp"></span><span class="who" title="'+esc(ST.sess.email)+'">'+esc(ST.sess.email)+'</span><button id="out">Sair</button></header>'
+ +'<div class="wrap"><nav class="nav" aria-label="Menu de administração">'+PAGES.map(function(p){return'<a href="#'+p[0]+'"'+(p[0]===cur?' aria-current="page"':'')+'>'+ico(p[2])+'<span>'+p[1]+'</span></a>'}).join("")+'</nav><main id="main" tabindex="-1">'+inner+'</main></div>'}
+async function render(){var app=$("#app");
+ if(!C){app.innerHTML='<div class="login"><div class="card"><h1>Administração</h1><p>Falta configurar a ligação ao Supabase no ficheiro <b>config.js</b> (o mesmo da app). Veja o NUVEM.md.</p></div></div>';return}
+ if(!ST.sess){try{ST.sess=JSON.parse(sessionStorage.getItem(SK)||"null")}catch(e){}}
+ if(!ST.sess){app.innerHTML='<div class="login"><div class="logo"><img src="../icons/icon-192.png" alt=""><div><b style="font-size:1.2rem">Doce Mel da Ilha</b><div class="mute">Painel de administração</div></div></div><form class="card" id="fl" novalidate><h1 style="margin:0">Entrar</h1>'
+  +'<label>E-mail<input name="e" type="email" autocomplete="username" required></label><label>Palavra-passe<input name="p" type="password" autocomplete="current-password" required></label><div class="err" id="lm" aria-live="polite"></div><button class="btn p" type="submit">Entrar</button>'
+  +'<div class="mute" style="font-size:.88rem">Use a mesma conta da app. A conta tem de estar marcada como administradora (veja o NUVEM.md).</div></form></div>';
+  $("#fl").onsubmit=function(e){e.preventDefault();login(this)};$("#fl [name=e]").focus();return}
+ var p=(location.hash.slice(1)||"painel").split("/");app.innerHTML=shell('<p class="mute">A carregar…</p>');$("#out").onclick=logout;
+ try{var html=p[0]==="utilizadores"?await pUsers():p[0]==="utilizador"?await pUser(p[1]):p[0]==="avisos"?await pAnn():p[0]==="administradores"?await pAdmins():p[0]==="registo"?await pLog():p[0]==="ajuda"?pHelp():await pDash();
+  $("#main").innerHTML=html;wire(p[0],p[1]);var h=$("#main h1");document.title=(h?h.textContent+" · ":"")+"Administração · Doce Mel da Ilha"}
+ catch(e){if(!ST.sess)return;$("#main").innerHTML='<h1>Erro</h1><div class="note w">'+esc(e.message)+'</div><p><button class="btn" onclick="render()">Tentar de novo</button></p>'}}
+/* Painel */
+async function pDash(){var o=await rpc("admin_overview"),k=function(n,v,cl,sub){return'<div class="card kpi'+(cl?' '+cl:'')+'"><b>'+v+'</b><span>'+n+'</span>'+(sub?'<div class="mute" style="font-size:.8rem">'+sub+'</div>':'')+'</div>'};
+ var h='<h1>Painel</h1><div class="grid">'+k("Utilizadores registados",nf(o.users),"",nf(o.confirmed)+" confirmados")+k("Ativos nos últimos 7 dias",nf(o.active7),"ok",nf(o.active30)+" nos últimos 30")+k("Novos (30 dias)",nf(o.new30),"",nf(o.new7)+" nos últimos 7")
+  +k("Apiários (todas as contas)",nf(o.apiarios),"","média "+nf(o.apiarios_avg,1)+" por conta")+k("Colmeias (todas as contas)",nf(o.colmeias),"","média "+nf(o.colmeias_avg,1)+" por conta")+k("Revisões registadas",nf(o.revisoes))
+  +k("Tempo médio por conta",hm(o.secs_avg),"","total "+hm(o.secs_total))+k("Por confirmar e-mail",nf(o.unconfirmed),o.unconfirmed?"warn":"")+k("Contas suspensas",nf(o.banned),o.banned?"bad":"")
+  +k("Dados na nuvem",kb(o.bytes),"",nf(o.with_vault)+" cofres")+k("Lotes de rainhas",nf(o.lotes))+k("Administradores",nf(o.admins))+'</div>';
+ if(o.with_usage<o.users)h+='<p class="mute" style="font-size:.88rem">Apiários, colmeias e tempo de uso contam só as '+nf(o.with_usage)+' conta(s) que enviaram estatísticas (app v3.0 ou mais recente, com a partilha ligada).</p>';
+ h+='<div class="two"><div class="card"><h2 style="margin-top:0">Registos por mês</h2>'+bars(o.signups||[],function(d){return d.m.slice(5)+"/"+d.m.slice(2,4)},function(d){return d.n})+'</div>'
+  +'<div class="card"><h2 style="margin-top:0">Contas ativas por dia (30 dias)</h2>'+bars(lastDays(o.daily||[],30),function(d){return d.d.slice(8)},function(d){return d.n})+'</div></div>';
+ var lst=function(t,m){var ks=Object.keys(m||{}).sort(function(a,b){return m[b]-m[a]});return'<div class="card"><h2 style="margin-top:0">'+t+'</h2>'+(ks.length?'<table><tbody>'+ks.map(function(x){return'<tr><td>'+esc(x)+'</td><td style="text-align:right">'+nf(m[x])+'</td></tr>'}).join("")+'</tbody></table>':'<div class="mute">Sem dados ainda.</div>')+'</div>'};
+ return h+'<div class="two" style="margin-top:12px">'+lst("Aparelhos",o.plats)+lst("Versões da app",o.vers)+'</div>'}
+/* Utilizadores */
+function uState(u){var t=[];if(u.is_admin)t.push('<span class="tag adm">Administrador</span>');if(u.banned_until&&new Date(u.banned_until)>new Date())t.push('<span class="tag bad">Suspensa</span>');
+ if(!u.email_confirmed_at)t.push('<span class="tag warn">Por confirmar</span>');if(!t.length||(t.length===1&&u.is_admin))t.push('<span class="tag ok">Ativa</span>');return t.join("")}
+async function pUsers(){var s=ST.users,L=25,r=await rpc("admin_users",{p_q:s.q,p_sort:s.sort,p_lim:L,p_off:s.off});ST.cache.users=r.rows;
+ var h='<h1>Utilizadores <span class="mute" style="font-size:1rem">('+nf(r.total)+')</span></h1><form class="row" id="fu" role="search" style="margin-bottom:10px"><input name="q" type="search" placeholder="Pesquisar por e-mail" value="'+esc(s.q)+'" aria-label="Pesquisar por e-mail" style="max-width:320px">'
+  +'<select name="s" aria-label="Ordenar" style="max-width:240px">'+[["created","Mais recentes"],["last","Último acesso"],["email","E-mail (A–Z)"],["colmeias","Mais colmeias"],["secs","Mais tempo de uso"]].map(function(o){return'<option value="'+o[0]+'"'+(o[0]===s.sort?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'
+  +'<button class="btn" type="submit">Filtrar</button><span class="sp"></span><button class="btn" type="button" id="csv">Exportar CSV</button></form>';
+ h+='<div class="tw"><table><thead><tr><th>E-mail</th><th>Estado</th><th class="hide-s">Registo</th><th>Último acesso</th><th>Apiários</th><th>Colmeias</th><th class="hide-s">Revisões</th><th class="hide-s">Tempo de uso</th><th class="hide-s">Aparelho / versão</th></tr></thead><tbody>'
+  +(r.rows.length?r.rows.map(function(u){var la=[u.last_sign_in_at,u.last_seen].filter(Boolean).sort().pop();return'<tr><td><a href="#utilizador/'+esc(u.id)+'">'+esc(u.email)+'</a></td><td>'+uState(u)+'</td><td class="hide-s">'+dd(u.created_at)+'</td><td>'+ago(la)+'</td><td>'+(u.apiarios==null?'—':nf(u.apiarios))+'</td><td>'+(u.colmeias==null?'—':nf(u.colmeias))+'</td><td class="hide-s">'+(u.revisoes==null?'—':nf(u.revisoes))+'</td><td class="hide-s">'+(u.secs==null?'—':hm(u.secs))+'</td><td class="hide-s">'+esc([u.plat,u.app_ver].filter(Boolean).join(" · ")||"—")+'</td></tr>'}).join(""):'<tr><td colspan="9" class="mute">Nenhum utilizador encontrado.</td></tr>')+'</tbody></table></div>';
+ return h+'<div class="pg"><span class="mute">'+(r.total?nf(s.off+1)+"–"+nf(Math.min(s.off+L,r.total))+" de "+nf(r.total):"")+'</span><button class="btn" id="pv"'+(s.off?'':' disabled')+'>‹ Anterior</button><button class="btn" id="nx"'+(s.off+L<r.total?'':' disabled')+'>Seguinte ›</button></div>'}
+async function csv(){var all=[],off=0;for(var i=0;i<40;i++){var r=await rpc("admin_users",{p_q:ST.users.q,p_sort:ST.users.sort,p_lim:500,p_off:off});all=all.concat(r.rows);off+=500;if(off>=r.total)break}
+ var q=function(v){v=v==null?"":String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+ var lines=[["E-mail","Registo","Último acesso","Confirmado","Suspensa até","Administrador","Apiários","Colmeias","Revisões","Lotes","Tarefas","Tempo de uso (min)","Versão","Aparelho","Idioma"].map(q).join(";")]
+  .concat(all.map(function(u){return[u.email,u.created_at,u.last_sign_in_at,u.email_confirmed_at?"sim":"não",u.banned_until||"",u.is_admin?"sim":"não",u.apiarios,u.colmeias,u.revisoes,u.lotes,u.tarefas,u.secs==null?"":Math.round(u.secs/60),u.app_ver,u.plat,u.lang].map(q).join(";")}));
+ var b=new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="utilizadores_"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);toast("CSV exportado ("+all.length+" contas).")}
+/* Utilizador */
+async function pUser(id){var r=await rpc("admin_user",{p_id:id}),u=r.user;if(!u)return'<h1>Utilizador</h1><div class="note w">Conta não encontrada (pode ter sido apagada).</div><p><a href="#utilizadores">‹ Voltar à lista</a></p>';ST.cache.user=u;
+ var me=u.id===ST.sess.uid||u.email===ST.sess.email,ban=u.banned_until&&new Date(u.banned_until)>new Date(),ls=u.lease&&u.lease.t?u.lease:null;
+ var h='<p><a href="#utilizadores">‹ Utilizadores</a></p><h1>'+esc(u.email)+'</h1><div style="margin:-6px 0 12px">'+uState(u)+'</div><div class="two"><div class="card"><h2 style="margin-top:0">Conta</h2><dl class="kv">'
+  +'<dt>Registo</dt><dd>'+dt(u.created_at)+'</dd><dt>Último início de sessão</dt><dd>'+dt(u.last_sign_in_at)+'</dd><dt>Última atividade na app</dt><dd>'+dt(u.last_seen)+'</dd><dt>E-mail confirmado</dt><dd>'+(u.email_confirmed_at?dt(u.email_confirmed_at):'<span class="tag warn">não</span>')+'</dd>'
+  +(ban?'<dt>Suspensa até</dt><dd>'+dt(u.banned_until)+'</dd>':'')+'<dt>Dados na nuvem</dt><dd>'+(u.bytes==null?'sem cofre':kb(u.bytes)+' · atualizados '+dt(u.vault_at))+'</dd><dt>Chave de recuperação</dt><dd>'+(u.bytes==null?'—':u.has_rk?'criada':'<span class="tag warn">não existe</span>')+'</dd>'
+  +'<dt>Sessão aberta</dt><dd>'+(ls?esc(ls.d||"aparelho")+' · '+ago(typeof ls.t==="number"&&ls.t>1e12?new Date(ls.t).toISOString():ls.t):'nenhuma')+'</dd></dl></div>'
+  +'<div class="card"><h2 style="margin-top:0">Utilização</h2>'+(u.apiarios==null?'<div class="mute">Esta conta ainda não enviou estatísticas (app antiga ou partilha desligada).</div>':'<dl class="kv"><dt>Apiários</dt><dd>'+nf(u.apiarios)+'</dd><dt>Colmeias</dt><dd>'+nf(u.colmeias)+'</dd><dt>Revisões</dt><dd>'+nf(u.revisoes)+'</dd><dt>Lotes / tarefas</dt><dd>'+nf(u.lotes)+' / '+nf(u.tarefas)+'</dd><dt>Tempo de uso</dt><dd>'+hm(u.secs)+'</dd><dt>Aparelho · versão · idioma</dt><dd>'+esc([u.plat,u.app_ver,u.lang].filter(Boolean).join(" · "))+'</dd></dl>'
+  +bars(lastDays(r.daily||[],30),function(d){return d.d.slice(8)},function(d){return d.s},110,function(v){return Math.round(v/60)+" min"}))+'</div></div>';
+ h+='<h2>Ações</h2><div class="card" style="display:grid;gap:12px"><div class="row"><button class="btn p" id="arec">Enviar e-mail de recuperação de acesso</button>'+(!u.email_confirmed_at?'<button class="btn" id="aconf">Confirmar e-mail</button>':'')+'<button class="btn" id="aend">Terminar sessões</button>'
+  +(me?'':ban?'<button class="btn" id="aunb">Reativar conta</button>':'<button class="btn d" id="aban">Suspender conta</button>')+(me?'':u.is_admin?'<button class="btn" id="aadm0">Remover de administrador</button>':'<button class="btn" id="aadm1">Tornar administrador</button>')+(me?'':'<span class="sp"></span><button class="btn d" id="adel">Apagar conta</button>')+'</div>'
+  +'<div class="note"><b>Recuperar acesso.</b> O apicultor recebe um e-mail para criar uma nova palavra-passe. Os dados dele estão cifrados: voltam a abrir com a <b>chave de recuperação</b> que guardou ao criar a conta (a app pede-a), ou num aparelho onde ainda tenha a sessão aberta. Ninguém, nem o administrador, consegue ler ou repor os dados sem essa chave.</div></div>';
+ if(r.log&&r.log.length)h+='<h2>Histórico de administração desta conta</h2><div class="tw"><table><thead><tr><th>Data</th><th>Ação</th><th>Por</th></tr></thead><tbody>'+r.log.map(function(l){return'<tr><td>'+dt(l.at)+'</td><td>'+esc(ACT[l.action]||l.action)+'</td><td>'+esc(l.by||"")+'</td></tr>'}).join("")+'</tbody></table></div>';
+ return h}
+var ACT={ban:"Conta suspensa",unban:"Conta reativada",confirm_email:"E-mail confirmado",end_session:"Sessões terminadas",delete_user:"Conta apagada",recover_email:"E-mail de recuperação enviado",admin_add:"Tornado administrador",admin_remove:"Removido de administrador",announce:"Aviso publicado",announce_off:"Aviso desativado"};
+/* Avisos */
+async function pAnn(){var L=await rpc("admin_announcements"),now=new Date();
+ return'<h1>Avisos aos apicultores</h1><p class="mute">O aviso aparece no Painel da app de todas as contas na nuvem (até 3 avisos ativos). Cada apicultor pode fechá-lo.</p><form class="card" id="fa" style="display:grid;gap:10px;max-width:640px"><label>Mensagem<textarea name="m" rows="3" maxlength="500" required placeholder="Ex.: Nova versão disponível. Atualize a app."></textarea></label>'
+  +'<div class="two"><label>Tipo<select name="l"><option value="info">Informação</option><option value="warn">Aviso importante</option></select></label><label>Mostrar durante<select name="d"><option value="7">7 dias</option><option value="30">30 dias</option><option value="1">1 dia</option><option value="0">Até desativar</option></select></label></div><div class="err" id="am"></div><div><button class="btn p">Publicar aviso</button></div></form>'
+  +'<h2>Avisos publicados</h2><div class="tw"><table><thead><tr><th>Mensagem</th><th>Tipo</th><th>Publicado</th><th>Até</th><th>Estado</th><th></th></tr></thead><tbody>'+(L.length?L.map(function(a){var on=a.active&&(!a.ends_at||new Date(a.ends_at)>now);return'<tr><td style="white-space:pre-wrap">'+esc(a.msg)+'</td><td>'+(a.level==="warn"?"Importante":"Informação")+'</td><td>'+dt(a.created_at)+'</td><td>'+(a.ends_at?dt(a.ends_at):"até desativar")+'</td><td>'+(on?'<span class="tag ok">Ativo</span>':'<span class="tag">Inativo</span>')+'</td><td>'+(on?'<button class="btn d" data-off="'+esc(a.id)+'">Desativar</button>':'')+'</td></tr>'}).join(""):'<tr><td colspan="6" class="mute">Ainda não há avisos.</td></tr>')+'</tbody></table></div>'}
+/* Administradores */
+async function pAdmins(){var L=await rpc("admin_list_admins");
+ return'<h1>Administradores</h1><form class="card row" id="fad" style="max-width:640px"><label style="flex:1;min-width:220px">E-mail da conta<input name="e" type="email" required placeholder="nome@exemplo.pt"></label><button class="btn p" style="align-self:flex-end">Tornar administrador</button><div class="err" id="adm" style="flex-basis:100%"></div></form>'
+  +'<div class="tw" style="margin-top:12px"><table><thead><tr><th>E-mail</th><th>Desde</th><th></th></tr></thead><tbody>'+L.map(function(a){var me=a.email===ST.sess.email;return'<tr><td><a href="#utilizador/'+esc(a.id)+'">'+esc(a.email)+'</a>'+(me?' <span class="tag adm">você</span>':'')+'</td><td>'+dd(a.added_at)+'</td><td>'+(me?'':'<button class="btn" data-rm="'+esc(a.email)+'">Remover</button>')+'</td></tr>'}).join("")+'</tbody></table></div>'
+  +'<p class="mute">Os administradores veem as contas e as estatísticas de utilização, mas não os dados dos apiários, que estão cifrados.</p>'}
+/* Registo */
+async function pLog(){var L=await rpc("admin_log_list",{p_lim:200});
+ return'<h1>Registo de atividade</h1><p class="mute">Todas as ações feitas neste painel (últimas 200).</p><div class="tw"><table><thead><tr><th>Data</th><th>Administrador</th><th>Ação</th><th>Conta</th><th class="hide-s">Detalhe</th></tr></thead><tbody>'
+  +(L.length?L.map(function(l){var d=l.detail||{};return'<tr><td>'+dt(l.at)+'</td><td>'+esc(l.admin_email||"")+'</td><td>'+esc(ACT[l.action]||l.action)+'</td><td>'+esc(l.target_email||"—")+'</td><td class="hide-s mute">'+esc(d.msg||(d.days!=null?(d.days>0?d.days+" dias":"sem fim"):"")||"")+'</td></tr>'}).join(""):'<tr><td colspan="5" class="mute">Ainda sem atividade.</td></tr>')+'</tbody></table></div>'}
+function pHelp(){return'<h1>Ajuda</h1><div class="card" style="display:grid;gap:10px;max-width:760px"><h2 style="margin:0">O que este painel vê</h2><ul><li>Dados da conta guardados pelo Supabase: e-mail, data de registo, último acesso, confirmação e suspensão.</li><li>Estatísticas que a app envia (só contagens: apiários, colmeias, revisões, lotes, tarefas; tempo de uso; versão; aparelho; idioma), se o apicultor não as desligar nas Definições.</li><li>Não vê os dados dos apiários: estão cifrados no aparelho de cada apicultor.</li></ul>'
+ +'<h2 style="margin:0">Dar acesso a um novo administrador</h2><p>Em <b>Administradores</b>, escreva o e-mail de uma conta já criada na app. O primeiro administrador é criado no Supabase (SQL Editor), como explicado no NUVEM.md.</p>'
+ +'<h2 style="margin:0">Segurança</h2><ul><li>O painel usa a chave pública do Supabase; todas as operações são verificadas no servidor (só contas da tabela de administradores).</li><li>Cada ação fica no <b>Registo de atividade</b>.</li><li>Publique o painel só por HTTPS e saia no fim («Sair»). A sessão termina ao fechar o separador.</li></ul></div>'}
+/* ---------- ligações dos botões ---------- */
+function wire(p,id){
+ if(p==="utilizadores"){var f=$("#fu");f.onsubmit=function(e){e.preventDefault();ST.users.q=f.elements.q.value.trim();ST.users.sort=f.elements.s.value;ST.users.off=0;render()};f.elements.s.onchange=function(){f.requestSubmit?f.requestSubmit():f.onsubmit(new Event("submit"))};
+  $("#pv").onclick=function(){ST.users.off=Math.max(0,ST.users.off-25);render()};$("#nx").onclick=function(){ST.users.off+=25;render()};$("#csv").onclick=function(){csv().catch(function(e){toast(e.message)})}}
+ if(p==="utilizador"){var u=ST.cache.user;if(!u)return;var act=function(sel,fn){var b=$(sel);if(b)b.onclick=fn};
+  act("#arec",function(){dialog('<h2 style="margin:0">Enviar e-mail de recuperação?</h2><p>Para <b>'+esc(u.email)+'</b>. O apicultor cria uma nova palavra-passe pela ligação do e-mail e depois usa a chave de recuperação para abrir os dados.</p>',async function(){
+   try{await req("/auth/v1/recover"+(C.site?"?redirect_to="+encodeURIComponent(C.site):""),{method:"POST",body:{email:u.email}})}catch(e){throw new Error(e.status===429?"Demasiados e-mails seguidos. Aguarde e tente de novo.":e.message)}
+   await rpc("admin_note_recover",{p_id:u.id});toast("E-mail de recuperação enviado.");render()},"Enviar e-mail")});
+  act("#aconf",function(){dialog('<h2 style="margin:0">Confirmar o e-mail desta conta?</h2><p>Use só se tiver a certeza de que o e-mail pertence a quem criou a conta.</p>',async function(){await rpc("admin_confirm_email",{p_id:u.id});toast("E-mail confirmado.");render()})});
+  act("#aend",function(){dialog('<h2 style="margin:0">Terminar as sessões?</h2><p>Os aparelhos com a conta aberta têm de voltar a entrar. Os dados não são apagados.</p>',async function(){await rpc("admin_end_session",{p_id:u.id});toast("Sessões terminadas.");render()})});
+  act("#aban",function(){dialog('<h2 style="margin:0">Suspender a conta</h2><p>A conta deixa de conseguir entrar e as sessões abertas terminam. Os dados ficam guardados.</p><label>Durante<select id="bd"><option value="7">7 dias</option><option value="30">30 dias</option><option value="0">Até reativar</option></select></label>',async function(o){await rpc("admin_ban",{p_id:u.id,p_days:+o.querySelector("#bd").value});toast("Conta suspensa.");render()},"Suspender",true)});
+  act("#aunb",function(){dialog('<h2 style="margin:0">Reativar a conta?</h2>',async function(){await rpc("admin_unban",{p_id:u.id});toast("Conta reativada.");render()})});
+  act("#aadm1",function(){dialog('<h2 style="margin:0">Tornar administrador?</h2><p><b>'+esc(u.email)+'</b> passa a ver e gerir todas as contas neste painel.</p>',async function(){await rpc("admin_set_admin",{p_email:u.email,p_on:true});toast("Administrador adicionado.");render()})});
+  act("#aadm0",function(){dialog('<h2 style="margin:0">Remover de administrador?</h2>',async function(){await rpc("admin_set_admin",{p_email:u.email,p_on:false});toast("Administrador removido.");render()})});
+  act("#adel",function(){dialog('<h2 style="margin:0">Apagar esta conta?</h2><p class="err" style="min-height:0">Apaga a conta, os dados cifrados na nuvem e as estatísticas. Não pode ser desfeito. As cópias em ficheiro que o apicultor tenha guardado não são afetadas.</p><label>Para confirmar, escreva o e-mail da conta<input id="de" autocomplete="off" spellcheck="false"></label>',async function(o){
+   var v=o.querySelector("#de").value.trim();if(v.toLowerCase()!==u.email.toLowerCase())throw new Error("O e-mail escrito não corresponde.");await rpc("admin_delete_user",{p_id:u.id,p_email:v});toast("Conta apagada.");go("utilizadores")},"Apagar conta",true)})}
+ if(p==="avisos"){var fa=$("#fa");fa.onsubmit=async function(e){e.preventDefault();var m=fa.elements.m.value.trim();if(!m){$("#am").textContent="Escreva a mensagem.";return}
+   try{await rpc("admin_announce",{p_msg:m,p_level:fa.elements.l.value,p_days:+fa.elements.d.value});toast("Aviso publicado.");render()}catch(x){$("#am").textContent=x.message}};
+  document.querySelectorAll("[data-off]").forEach(function(b){b.onclick=function(){dialog('<h2 style="margin:0">Desativar este aviso?</h2>',async function(){await rpc("admin_announce_off",{p_id:+b.getAttribute("data-off")});toast("Aviso desativado.");render()})}})}
+ if(p==="administradores"){var fd=$("#fad");fd.onsubmit=async function(e){e.preventDefault();var em=fd.elements.e.value.trim();if(!em)return;try{await rpc("admin_set_admin",{p_email:em,p_on:true});toast("Administrador adicionado.");render()}catch(x){$("#adm").textContent=x.message==="Conta não encontrada."?"Não existe nenhuma conta com esse e-mail. A pessoa tem de criar primeiro a conta na app.":x.message}};
+  document.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){dialog('<h2 style="margin:0">Remover '+esc(b.getAttribute("data-rm"))+' dos administradores?</h2>',async function(){await rpc("admin_set_admin",{p_email:b.getAttribute("data-rm"),p_on:false});toast("Administrador removido.");render()})}})}
+ var mn=$("#main");if(mn&&document.activeElement===document.body)try{mn.focus({preventScroll:true})}catch(e){}}
+render();
+</script>
+</body>
+</html>

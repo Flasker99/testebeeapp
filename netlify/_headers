@@ -1,0 +1,32 @@
+# Cabeçalhos do Netlify (segurança e cache). Ver NETLIFY.md.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'none'
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(self), payment=(), usb=(), serial=(), bluetooth=()
+  Strict-Transport-Security: max-age=31536000
+
+# a app, o service worker e o config.js são sempre verificados (para as atualizações chegarem logo)
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/config.js
+  Cache-Control: no-cache
+/privacidade.html
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
+
+# ícones: podem ficar uma semana em cache
+/icons/*
+  Cache-Control: public, max-age=604800
+
+# painel de administração: nunca em cache nem nos motores de busca
+/admin/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow

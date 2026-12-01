@@ -60,6 +60,34 @@ Esta app dá as ferramentas (política, aceitação, exportar dados, apagar cont
 ### 10. Custos e manutenção
 Confirme os planos e limites atuais em supabase.com/pricing. Os projetos gratuitos podem ser **pausados por inatividade** e não incluem cópias de segurança diárias; para uma app distribuída a muitos utilizadores use um plano pago e ative as cópias. Em qualquer caso, aconselhe os utilizadores a guardarem uma **cópia em ficheiro** de tempos a tempos (Definições > Cópia de segurança).
 
+## Painel de administração (v3.0)
+Um painel web, ao estilo do wp-admin do WordPress, para o responsável da app gerir as contas. Está em **`admin/index.html`** (abra `https://<o seu endereço>/admin/`). Usa o mesmo `config.js` da app e só funciona com a conta na nuvem configurada.
+
+**O que mostra e faz**
+- **Painel:** utilizadores registados e confirmados, ativos nos últimos 7 e 30 dias, novos registos, total de apiários, colmeias e revisões de todas as contas, médias por conta, **tempo médio de utilização por conta**, contas por confirmar e suspensas, espaço ocupado na nuvem, gráficos de registos por mês e de contas ativas por dia, aparelhos e versões da app.
+- **Utilizadores:** lista com pesquisa, ordenação e exportação para CSV. Em cada conta: dados da conta, sessão aberta, estatísticas e gráfico de utilização, e as ações **Enviar e-mail de recuperação de acesso**, **Confirmar e-mail**, **Terminar sessões**, **Suspender** (7 dias, 30 dias ou até reativar) / **Reativar**, **Tornar/remover administrador** e **Apagar conta** (pede para escrever o e-mail).
+- **Avisos:** mensagem para todos os apicultores, que aparece no Painel da app (informação ou aviso importante, durante 1, 7 ou 30 dias ou até desativar).
+- **Administradores** e **Registo de atividade** (todas as ações feitas no painel, com data e autor).
+
+**O que o administrador NÃO vê:** os dados dos apiários. Continuam cifrados no aparelho de cada apicultor. Os números de apiários, colmeias, revisões e o tempo de uso vêm de **estatísticas de utilização** que a app (v3.0 ou mais recente) envia: só contagens, versão, tipo de aparelho e idioma. O apicultor pode desligá-las em **Definições → Estatísticas de utilização** (as já guardadas são apagadas). A Política de Privacidade já descreve isto.
+
+**Recuperar o acesso de um apicultor:** o botão envia o e-mail normal de «nova palavra-passe» do Supabase. Depois de criar a nova palavra-passe, a app pede a **chave de recuperação** para abrir os dados. Sem essa chave (e sem nenhum aparelho com a sessão aberta) os dados não podem ser recuperados por ninguém — é o preço da cifra de ponta a ponta.
+
+### Instalar o painel
+1. **Corra de novo o `supabase.sql`** (SQL Editor > New query > Run). É seguro: acrescenta as tabelas `admins`, `usage`, `usage_daily`, `announcements`, `admin_log` e as funções do painel. Todas as funções verificam no servidor se quem chama é administrador; nenhuma tabela nova pode ser lida diretamente pelos utilizadores.
+2. **Crie a sua conta na app** (se ainda não tiver) e confirme o e-mail.
+3. **Torne-se administrador** — no SQL Editor, troque o e-mail e corra uma vez:
+   `insert into public.admins (user_id, email) select id, email from auth.users where lower(email) = lower('o-seu-email@exemplo.pt') on conflict do nothing;`
+4. Publique a pasta como até aqui (a pasta `admin/` vai junto). Abra `https://<o seu endereço>/admin/` e entre com o e-mail e a palavra-passe da app. Os outros administradores são acrescentados no próprio painel (**Administradores**).
+5. Recomendado: em **Authentication > Sign In / Providers** mantenha **Confirm email** ligado, e use **SMTP próprio** (passo 3.4) para os e-mails de recuperação chegarem.
+
+### Segurança do painel
+- O painel usa só a chave pública (`anon`). **Nunca** ponha a chave `service_role` no painel nem na app.
+- A palavra-passe do administrador nunca é enviada: o painel calcula o mesmo código de acesso que a app.
+- A sessão fica só no separador (fecha ao fechar o separador) e o painel não fica em cache (o service worker ignora `/admin/`). Não é instalado nas apps Android/iOS.
+- Se quiser, restrinja o acesso a `/admin/` no alojamento (por exemplo com uma palavra-passe extra do Netlify ou Cloudflare Access). O Supabase continua a exigir uma conta administradora.
+- **Limite:** foi testado com um Postgres 16 local que imita o Supabase (esquema `auth`, papéis `anon`/`authenticated` e `auth.uid()`), não num projeto Supabase real. As funções escrevem em `auth.users` (suspender, confirmar e-mail, apagar) como a função `delete_my_account` já fazia; teste-as no seu projeto com uma conta de teste antes de usar.
+
 ## Limites a conhecer
 - **Sessão única (v2.3):** a app regista na linha do cofre um *lease* com um identificador da sessão, o nome do aparelho (ex.: «Chrome · Android») e a hora. Expira ao fim de 4 minutos sem renovação (renova de 45 em 45 s) e é libertado ao sair, ao fechar ou ao esconder a app. Um aparelho **sem rede** não consegue ver nem respeitar o bloqueio: se editar offline, ao ligar-se aparece a janela de junção de conflitos, que mantém tudo o que existe nos dois lados (um registo apagado pode reaparecer).
 - **Armazenamento no aparelho (v2.3):** os dados passam do `localStorage` (cerca de 5 MB) para o **IndexedDB** e a app pede armazenamento persistente (para o navegador não limpar os dados com falta de espaço). Avisa aos 70 % da quota do navegador. Continue a aconselhar a **cópia em ficheiro**: a app lembra aos 14 dias.

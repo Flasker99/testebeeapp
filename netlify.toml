@@ -1,0 +1,7 @@
+# Netlify: publicação da versão web (app + painel /admin/). Ver NETLIFY.md.
+[build]
+  command = "node scripts/netlify-build.js"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
